@@ -1,0 +1,23 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.webdemomybatis.mapper.UserMapper">
+<!--   resultType 主要用于查询语句,查询返回的单条记录所封装的类型-->
+    <select id="findAll" resultType="org.example.webdemomybatis.entity.User">
+        select * from users
+    </select>
+    <delete id="deleteById">
+        delete from users where id = #{id}
+    </delete>
+    <insert id="addUser">
+        insert into users(username,password,name,age) values(#{username},#{password},#{name},#{age})
+    </insert>
+    <update id="updateUser">
+        update users set username=#{username},password=#{password},name=#{name},age=#{age} where id=#{id}
+    </update>
+    <select id="findById" resultType="org.example.webdemomybatis.entity.User">
+        select * from users where id = #{id}
+    </select>
+    <select id="findByUsernameAndPassword" resultType="org.example.webdemomybatis.entity.User">
+        select * from users where username = #{username} and password = #{password}
+    </select>
+
+</mapper>
